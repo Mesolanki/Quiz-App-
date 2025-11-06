@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+      <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #b8d5ff;
+        }
+        .option-button {
+            transition: all 0.2s ease-in-out;
+        }
+        .option-button:not(.disabled):hover {
+            transform: translateY(-2px);
+        }
+        .option-button.disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div id="quiz-container" class="w-full max-w-xl bg-gray-800 rounded-2xl shadow-2xl p-6 md:p-10 text-white border border-blue-600/50">
+
+        <h1 id="quiz-title" class="text-3xl md:text-4xl font-bold text-center mb-6 text-blue-400">Quiz Loading...</h1>
+        
+        <div id="question-area">
+            <div id="timer-display" class="text-xl font-bold text-right mb-4 text-yellow-400">
+                30s
+            </div>
+
+            <p id="question-counter" class="text-sm font-medium text-gray-400 mb-2">Question 1 of 7</p>
+            <div class="bg-gray-700 p-5 rounded-xl mb-6 shadow-inner">
+                <h2 id="question-text" class="text-xl font-semibold leading-relaxed"></h2>
+            </div>
+
+            <div id="options-container" class="grid gap-4 sm:grid-cols-2 mb-6">
+            </div>
+
+            <div id="feedback-area" class="mt-6 p-4 rounded-xl hidden" role="alert">
+                <p id="feedback-message" class="font-bold text-lg mb-2"></p>
+                <p id="explanation-text" class="text-sm italic"></p>
+            </div>
+
+            <button id="next-button" 
+                    onclick="nextQuestion()"
+                    class="w-full py-3 mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/50 transition duration-150 ease-in-out disabled:opacity-50"
+                    disabled>
+                Next Question
+            </button>
+        </div>
+
+        <div id="results-area" class="text-center p-8 hidden">
+            <h2 class="text-3xl font-bold mb-4 text-green-400">Quiz Complete!</h2>
+            <p class="text-xl text-gray-300 mb-6">Your Final Score:</p>
+            <p id="final-score" class="text-7xl font-extrabold text-blue-500 mb-8"></p>
+            <button id="restart-button" 
+                    onclick="restartQuiz()"
+                    class="py-3 px-8 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl shadow-lg shadow-green-500/50 transition duration-150 ease-in-out">
+                Play Again
+            </button>
+        </div>
+    </div>
+    <script src="./quiz.js"></script>
+</body>
+
+
+</html>
